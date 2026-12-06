@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>zoetic</title>
+<meta name="description" content="zoetic — 有生命力。还在长。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a4433'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fffdf7' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;display:flex;flex-direction:column;
+    background-color:#f4eee3;
+    background-image:
+      radial-gradient(700px 420px at 100% 0%, rgba(226,196,150,.38), transparent 65%),
+      radial-gradient(600px 400px at 0% 100%, rgba(210,186,206,.24), transparent 60%);
+    background-attachment:fixed;
+    color:#4b3a2c;
+    font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    padding:clamp(18px,5vw,64px);
+    -webkit-font-smoothing:antialiased;
+  }
+  main{width:100%;max-width:760px;margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .card{
+    background:#fffdf7;border-radius:26px;padding:clamp(26px,6vw,64px);
+    box-shadow:0 18px 50px rgba(122,90,58,.10),inset 0 2px 0 rgba(255,255,255,.9);
+  }
+  .eyebrow{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#b49a7c;margin-bottom:clamp(14px,3vw,30px)}
+  h1{font-size:clamp(52px,12vw,116px);font-weight:400;letter-spacing:-.02em;line-height:.92;color:#5a4433}
+  .tagline{margin-top:clamp(12px,2.6vw,24px);font-size:clamp(12.5px,1.8vw,16px);letter-spacing:.34em;color:#8a7159}
+  .latin{margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c2ab90}
+  .rule{height:1px;background:#eadfcd;margin:clamp(22px,5vw,44px) 0 clamp(20px,4vw,34px)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px)}
+  h2{font-family:ui-monospace,Consolas,monospace;font-weight:400;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#b49a7c;margin-bottom:14px}
+  p,li{font-size:clamp(14px,1.6vw,16px);line-height:1.9;color:#5d4a39}
+  ul{list-style:none}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags li{background:#efe3d1;color:#7a5f45;border-radius:999px;padding:4px 14px;font-size:13px;line-height:1.8;transition:background .25s ease}
+  .tags li:hover{background:#e7d7bf}
+  footer{padding-top:clamp(18px,3vw,28px);display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.24em;color:#bfa98e}
+  @media(max-width:560px){.cols{grid-template-columns:1fr}.card{border-radius:20px}}
+  @media (prefers-reduced-motion: no-preference){
+    .card{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+    .eyebrow,h1,.tagline,.latin,.rule,.cols,footer{animation:fade 1s ease both}
+    h1{animation-delay:.05s}.tagline{animation-delay:.12s}.latin{animation-delay:.18s}
+    .rule{animation-delay:.24s}.cols{animation-delay:.3s}
+    @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <p class="eyebrow">a small page</p>
+    <h1>zoetic</h1>
+    <p class="tagline">有生命力。还在长。</p>
+    <p class="latin">of life, alive</p>
+    <div class="rule"></div>
+    <div class="cols">
+      <section>
+        <h2>兴趣</h2>
+        <ul class="tags">
+          <li>单片机</li>
+          <li>音乐</li>
+          <li>记录情绪</li>
+          <li>观察自己</li>
+        </ul>
+      </section>
+      <section>
+        <h2>现在</h2>
+        <p>搭一个只给自己看的小站。<br />把日子记成一条线。</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><span>zoetic.top</span><span>2026</span></footer>
+</body>
+</html>

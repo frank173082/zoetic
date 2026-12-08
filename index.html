@@ -38,6 +38,10 @@
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tags li{background:#efe3d1;color:#7a5f45;border-radius:999px;padding:4px 14px;font-size:13px;line-height:1.8;transition:background .25s ease}
   .tags li:hover{background:#e7d7bf}
+  .links{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,30px)}
+  .links a{color:#8a7159;text-decoration:none;font-size:clamp(13.5px,1.6vw,15px);letter-spacing:.08em;border-bottom:1px solid #e3d3ba;padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+  .links a:hover{color:#5a4433;border-bottom-color:#c8a97c}
+  .links .soon{color:#c2ab90;font-size:clamp(13px,1.5vw,14px);letter-spacing:.08em}
   footer{padding-top:clamp(18px,3vw,28px);display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.24em;color:#bfa98e}
   @media(max-width:560px){.cols{grid-template-columns:1fr}.card{border-radius:20px}}
   @media (prefers-reduced-motion: no-preference){
@@ -73,6 +77,10 @@
         <p>搭一个只给自己看的小站。<br />把日子记成一条线。</p>
       </section>
     </div>
+    <div class="rule"></div>
+    <nav class="links">
+      <a href="./emotions.html">情绪地图</a>
+    </nav>
   </div>
 </main>
 <footer><span>zoetic.top</span><span>2026</span></footer>

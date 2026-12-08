@@ -1,89 +1,297 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
 <title>zoetic</title>
-<meta name="description" content="zoetic — 有生命力。还在长。" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a4433'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fffdf7' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
+<meta name="description" content="zoetic — 有生命力，还在长。">
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
+  :root{
+    --bg:#05070c;
+    --ink:#e9f0f7;
+    --dim:#8b98a8;
+    --dimmer:#4b5563;
+    --glow:#3ee8b0;
+    --line:rgba(130,160,190,.13);
+    --pad-x:clamp(20px,6vw,64px);
+    --pad-top:calc(14px + env(safe-area-inset-top,0px));
+    --pad-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  }
+  *{box-sizing:border-box}
+  html{height:100%;overscroll-behavior:none}
   body{
-    min-height:100vh;display:flex;flex-direction:column;
-    background-color:#f4eee3;
-    background-image:
-      radial-gradient(700px 420px at 100% 0%, rgba(226,196,150,.38), transparent 65%),
-      radial-gradient(600px 400px at 0% 100%, rgba(210,186,206,.24), transparent 60%);
-    background-attachment:fixed;
-    color:#4b3a2c;
-    font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;
-    padding:clamp(18px,5vw,64px);
+    margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);
+    font-family:"Cascadia Code","Cascadia Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
     -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;overflow-x:hidden;
   }
-  main{width:100%;max-width:760px;margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center}
-  .card{
-    background:#fffdf7;border-radius:26px;padding:clamp(26px,6vw,64px);
-    box-shadow:0 18px 50px rgba(122,90,58,.10),inset 0 2px 0 rgba(255,255,255,.9);
+
+  /* 深海 */
+  .sea{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(118% 78% at 6% 112%, rgba(62,232,176,.075), transparent 60%),
+      radial-gradient(85% 60% at 96% -12%, rgba(86,132,255,.06), transparent 62%);
   }
-  .eyebrow{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#b49a7c;margin-bottom:clamp(14px,3vw,30px)}
-  h1{font-size:clamp(52px,12vw,116px);font-weight:400;letter-spacing:-.02em;line-height:.92;color:#5a4433}
-  .tagline{margin-top:clamp(12px,2.6vw,24px);font-size:clamp(12.5px,1.8vw,16px);letter-spacing:.34em;color:#8a7159}
-  .latin{margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c2ab90}
-  .rule{height:1px;background:#eadfcd;margin:clamp(22px,5vw,44px) 0 clamp(20px,4vw,34px)}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px)}
-  h2{font-family:ui-monospace,Consolas,monospace;font-weight:400;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#b49a7c;margin-bottom:14px}
-  p,li{font-size:clamp(14px,1.6vw,16px);line-height:1.9;color:#5d4a39}
-  ul{list-style:none}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tags li{background:#efe3d1;color:#7a5f45;border-radius:999px;padding:4px 14px;font-size:13px;line-height:1.8;transition:background .25s ease}
-  .tags li:hover{background:#e7d7bf}
-  .links{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,30px)}
-  .links a{color:#8a7159;text-decoration:none;font-size:clamp(13.5px,1.6vw,15px);letter-spacing:.08em;border-bottom:1px solid #e3d3ba;padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
-  .links a:hover{color:#5a4433;border-bottom-color:#c8a97c}
-  .links .soon{color:#c2ab90;font-size:clamp(13px,1.5vw,14px);letter-spacing:.08em}
-  footer{padding-top:clamp(18px,3vw,28px);display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.24em;color:#bfa98e}
-  @media(max-width:560px){.cols{grid-template-columns:1fr}.card{border-radius:20px}}
-  @media (prefers-reduced-motion: no-preference){
-    .card{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-    .eyebrow,h1,.tagline,.latin,.rule,.cols,footer{animation:fade 1s ease both}
-    h1{animation-delay:.05s}.tagline{animation-delay:.12s}.latin{animation-delay:.18s}
-    .rule{animation-delay:.24s}.cols{animation-delay:.3s}
-    @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
-    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .grid{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(140,180,215,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,180,215,.05) 1px,transparent 1px);
+    background-size:68px 68px;
+    -webkit-mask-image:radial-gradient(circle at 46% 42%,#000 12%,transparent 76%);
+    mask-image:radial-gradient(circle at 46% 42%,#000 12%,transparent 76%);
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.3;
+    background:repeating-linear-gradient(180deg,rgba(190,230,255,.028) 0 1px,transparent 1px 4px);
+  }
+
+  /* 鲸鱼：在文字层后面游，位置低，不抢焦点 */
+  .whale-wrap{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+  .whale{
+    position:absolute;width:min(78vw,340px);font-size:0;
+    left:0;top:76%;opacity:0;
+    animation:swim 44s linear -18s infinite;
+    will-change:transform;
+  }
+  .whale svg{display:block;width:100%;overflow:visible;animation:bob 5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+  .whale .skin{
+    fill:rgba(62,232,176,.055);
+    stroke:rgba(62,232,176,.88);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;
+    filter:drop-shadow(0 0 9px rgba(62,232,176,.4));
+  }
+  .whale .line{fill:none;stroke:rgba(150,242,214,.8);stroke-width:1.5;stroke-linecap:round}
+  .whale .eye{fill:rgba(214,255,246,.95)}
+  @keyframes swim{
+    0%{transform:translate3d(-60vw,0,0) rotate(-1.5deg);opacity:0}
+    8%{opacity:.7}
+    50%{transform:translate3d(30vw,-3vh,0) rotate(-2.5deg);opacity:.7}
+    92%{opacity:.7}
+    100%{transform:translate3d(120vw,-1vh,0) rotate(-1.5deg);opacity:0}
+  }
+  .trail{
+    position:absolute;width:2.5px;height:2.5px;border-radius:50%;
+    background:rgba(62,232,176,.85);box-shadow:0 0 8px 2px rgba(62,232,176,.35);
+    opacity:0;animation:trail 10s linear infinite;
+  }
+  @keyframes trail{
+    0%{opacity:0;transform:translate(0,0) scale(.5)}
+    10%{opacity:.8}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
+  }
+
+  /* 顶栏：品牌 + 时钟 */
+  header{
+    position:relative;z-index:4;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+    padding:var(--pad-top) var(--pad-x) 0;
+  }
+  .brand{
+    margin:0;font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;
+    color:var(--dimmer);
+  }
+  .brand b{color:var(--glow);font-weight:400;letter-spacing:0}
+  .hud{
+    text-align:right;font-size:9.5px;letter-spacing:.14em;color:var(--dimmer);
+    line-height:1.9;flex:none;
+  }
+  .hud .ok{color:var(--glow)}
+  .hud #clock{color:var(--dim)}
+
+  /* 主体：垂直居中，单列，手机优先 */
+  main{
+    position:relative;z-index:3;flex:1;
+    display:flex;flex-direction:column;justify-content:center;
+    gap:clamp(22px,5vh,52px);
+    width:100%;max-width:720px;margin:0 auto;
+    padding:clamp(18px,4vh,48px) var(--pad-x);
+  }
+
+  h1{
+    margin:0;font-weight:700;
+    font-size:clamp(58px,21vw,150px);
+    line-height:.88;letter-spacing:-.04em;
+    display:inline-block;
+    background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 43%,#a9ffe0 50%,var(--ink) 57%,var(--ink) 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sheen 10s ease-in-out infinite;
+  }
+  @keyframes sheen{
+    0%{background-position:118% 0}
+    20%{background-position:-18% 0}
+    100%{background-position:-18% 0}
+  }
+  .tagline{
+    margin:clamp(10px,2vh,16px) 0 0;
+    font-size:clamp(12px,3.2vw,15px);letter-spacing:.3em;color:var(--dim);
+  }
+
+  .rule{position:relative;height:1px;background:var(--line);overflow:hidden}
+  .rule::after{
+    content:"";position:absolute;left:0;top:0;height:1px;width:70px;
+    background:linear-gradient(90deg,transparent,var(--glow),transparent);
+    animation:scan 8s ease-in-out infinite;
+  }
+  @keyframes scan{
+    0%{transform:translateX(-80px);opacity:0}
+    12%{opacity:.85}
+    50%{transform:translateX(46vw);opacity:.85}
+    82%{opacity:0}
+    100%{transform:translateX(min(82vw,940px));opacity:0}
+  }
+
+  .quote{margin:0}
+  .quote .qt{
+    display:inline;margin:0;
+    font-family:"Songti SC","STSong","SimSun","宋体",Georgia,serif;
+    font-size:clamp(17px,4.4vw,30px);
+    line-height:1.9;letter-spacing:.02em;
+    color:#dde8f2;font-weight:400;
+  }
+  .quote .qt span{opacity:0;animation:fadein .4s ease forwards}
+  @keyframes fadein{to{opacity:1}}
+  .quote cite{
+    display:block;margin-top:clamp(14px,2.4vh,24px);
+    font-family:inherit;font-style:normal;
+    font-size:10px;letter-spacing:.26em;color:var(--dimmer);
+  }
+
+  /* 链接：整行可点，触控高度 ≥44px */
+  .links{
+    margin:0;padding:0;list-style:none;
+    border-top:1px solid var(--line);
+  }
+  .links a{
+    display:flex;justify-content:space-between;align-items:center;
+    min-height:46px;padding:0 2px;
+    border-bottom:1px solid var(--line);
+    color:var(--dim);text-decoration:none;
+    font-size:14px;letter-spacing:.05em;
+    transition:color .22s,padding-left .22s;
+  }
+  .links a::after{content:"→";color:var(--dimmer);transition:transform .22s,color .22s}
+  .links a:active{color:#c7ffee}
+  .links a:active::after{color:var(--glow);transform:translateX(4px)}
+
+  footer{
+    position:relative;z-index:3;
+    padding:18px var(--pad-x) var(--pad-bottom);
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    font-size:9.5px;letter-spacing:.18em;color:var(--dimmer);
+  }
+  footer .dot{color:var(--glow);animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.18}50%{opacity:1}}
+  footer .mid{letter-spacing:.1em;color:#3b444f}
+
+  @media (max-width:380px){
+    h1{font-size:62px}
+    .quote .qt{font-size:16.5px}
+    footer .mid{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .whale{opacity:.5;transform:translate3d(20vw,0,0)!important}
+    .quote .qt span{opacity:1}
   }
 </style>
 </head>
 <body>
-<main>
-  <div class="card">
-    <p class="eyebrow">a small page</p>
-    <h1>zoetic</h1>
-    <p class="tagline">有生命力。还在长。</p>
-    <p class="latin">of life, alive</p>
-    <div class="rule"></div>
-    <div class="cols">
-      <section>
-        <h2>兴趣</h2>
-        <ul class="tags">
-          <li>单片机</li>
-          <li>音乐</li>
-          <li>记录情绪</li>
-          <li>观察自己</li>
-        </ul>
-      </section>
-      <section>
-        <h2>现在</h2>
-        <p>搭一个只给自己看的小站。<br />把日子记成一条线。</p>
-      </section>
-    </div>
-    <div class="rule"></div>
-    <nav class="links">
-      <a href="https://frank173082.github.io/mind-journal/">心情记事</a>
-      <a href="https://frank173082.github.io/mind-journal/emotions.html">情绪地图</a>
-    </nav>
+<div class="sea"></div>
+<div class="grid"></div>
+<div class="grain"></div>
+
+<div class="whale-wrap" aria-hidden="true">
+  <div class="whale">
+    <svg viewBox="0 0 300 160" role="img" aria-label="鲸鱼">
+      <path class="skin" d="M268 82 C268 50 238 26 198 24 C156 22 106 34 76 52 C64 60 58 66 58 74 L30 56 C22 52 14 54 12 62 C10 70 16 76 24 78 L34 80 L24 82 C16 84 10 90 12 98 C14 106 22 108 30 104 L58 90 C70 100 92 112 122 118 C162 126 212 124 242 112 C260 105 268 94 268 82 Z"/>
+      <path class="line" d="M268 82 C250 96 220 106 180 110 C150 112 118 110 98 105"/>
+      <circle class="eye" cx="238" cy="62" r="3"/>
+    </svg>
   </div>
+</div>
+
+<header>
+  <p class="brand"><b>◆</b> zoetic</p>
+  <div class="hud">
+    <div><span class="ok">●</span> online</div>
+    <div id="clock">--:--:--</div>
+  </div>
+</header>
+
+<main>
+  <div>
+    <h1>zoetic</h1>
+    <p class="tagline">有生命力，还在长。</p>
+  </div>
+
+  <div class="rule"></div>
+
+  <blockquote class="quote">
+    <p class="qt" id="q"></p>
+    <cite>尼采 ·《查拉图斯特拉如是说》</cite>
+  </blockquote>
+
+  <nav class="links">
+    <a href="https://frank173082.github.io/mind-journal/">心情记事</a>
+    <a href="https://frank173082.github.io/mind-journal/emotions.html">情绪地图</a>
+  </nav>
 </main>
-<footer><span>zoetic.top</span><span>2026</span></footer>
+
+<footer>
+  <span>zoetic.top</span>
+  <span class="mid">est. 2026.12</span>
+  <span><span class="dot">●</span> 2026</span>
+</footer>
+
+<script>
+(function(){
+  // 时钟
+  var el = document.getElementById('clock');
+  function tick(){
+    var d = new Date();
+    var p = function(n){ return n<10 ? '0'+n : ''+n; };
+    el.textContent = p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  tick(); setInterval(tick, 1000);
+
+  // 名言逐字浮现
+  var Q = "其实人跟树是一样的——越是向往高处的阳光，它的根就越要伸向黑暗的地底。";
+  var q = document.getElementById('q');
+  if(q && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var html = '';
+    for(var i=0;i<Q.length;i++){
+      var ch = Q[i] === ' ' ? '&nbsp;' : Q[i];
+      html += '<span style="animation-delay:'+(700+i*42)+'ms">'+ch+'</span>';
+    }
+    q.innerHTML = html;
+  } else if(q){
+    q.textContent = Q;
+  }
+
+  // 尾迹：手机上少放几颗，省一点性能
+  var wrap = document.querySelector('.whale-wrap');
+  var small = window.innerWidth < 600;
+  function spawn(){
+    for(var i=0;i<(small?2:4);i++){
+      var t=document.createElement('span');
+      t.className='trail';
+      t.style.left=(small?-4:-10)+'vw';
+      t.style.top=(small?74:67)+'%';
+      t.style.setProperty('--dx',(58+Math.random()*80)+'vw');
+      t.style.setProperty('--dy',((Math.random()*2-1)*9)+'vh');
+      t.style.animationDelay=(i*1.6+Math.random()*1.4)+'s';
+      t.style.animationDuration=(10+Math.random()*5)+'s';
+      wrap.appendChild(t);
+      (function(x){setTimeout(function(){x.remove()},18000)})(t);
+    }
+  }
+  spawn();
+  setInterval(spawn,16000);
+})();
+</script>
 </body>
 </html>

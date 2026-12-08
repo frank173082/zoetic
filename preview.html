@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
+<title>zoetic</title>
+<meta name="description" content="zoetic — 有生命力，还在长。">
+<style>
+  :root{
+    --bg:#05070c;
+    --ink:#e9f0f7;
+    --dim:#8b98a8;
+    --dimmer:#4b5563;
+    --glow:#3ee8b0;
+    --line:rgba(130,160,190,.13);
+  }
+  *{box-sizing:border-box}
+  html{height:100%}
+  body{
+    margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);
+    font-family:"Cascadia Code","Cascadia Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;overflow-x:hidden;
+  }
+
+  /* 深海 */
+  .sea{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(118% 78% at 6% 112%, rgba(62,232,176,.075), transparent 60%),
+      radial-gradient(85% 60% at 96% -12%, rgba(86,132,255,.06), transparent 62%);
+  }
+  /* 网格：只在中心区域隐约可见 */
+  .grid{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(140,180,215,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,180,215,.05) 1px,transparent 1px);
+    background-size:68px 68px;
+    -webkit-mask-image:radial-gradient(circle at 46% 42%,#000 12%,transparent 76%);
+    mask-image:radial-gradient(circle at 46% 42%,#000 12%,transparent 76%);
+  }
+  /* 扫描线 */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.3;
+    background:repeating-linear-gradient(180deg,rgba(190,230,255,.028) 0 1px,transparent 1px 4px);
+  }
+
+  /* 鲸鱼 */
+  .whale-wrap{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+  .whale{
+    position:absolute;width:min(34vw,300px);font-size:0;
+    left:0;top:73%;opacity:0;
+    animation:swim 40s linear infinite;
+    animation-delay:-16s;
+    will-change:transform;
+  }
+  .whale svg,.whale span{display:block;width:100%;overflow:visible;animation:bob 5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+  .whale .skin{
+    fill:rgba(62,232,176,.055);
+    stroke:rgba(62,232,176,.88);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;
+    filter:drop-shadow(0 0 9px rgba(62,232,176,.4));
+  }
+  .whale .line{fill:none;stroke:rgba(150,242,214,.8);stroke-width:1.5;stroke-linecap:round}
+  .whale .eye{fill:rgba(214,255,246,.95)}
+  @keyframes swim{
+    0%{transform:translate3d(-40vw,0,0) rotate(-1.5deg);opacity:0}
+    7%{opacity:.82}
+    50%{transform:translate3d(60vw,-4vh,0) rotate(-2.5deg);opacity:.82}
+    93%{opacity:.82}
+    100%{transform:translate3d(150vw,-1vh,0) rotate(-1.5deg);opacity:0}
+  }
+
+  .trail{
+    position:absolute;width:2.5px;height:2.5px;border-radius:50%;
+    background:rgba(62,232,176,.85);box-shadow:0 0 8px 2px rgba(62,232,176,.35);
+    opacity:0;animation:trail 10s linear infinite;
+  }
+  @keyframes trail{
+    0%{opacity:0;transform:translate(0,0) scale(.5)}
+    10%{opacity:.8}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
+  }
+
+  /* 右上 HUD */
+  .hud{
+    position:fixed;top:0;right:0;z-index:4;pointer-events:none;
+    padding:clamp(20px,4vw,34px) clamp(20px,5vw,40px);
+    text-align:right;font-size:10.5px;letter-spacing:.14em;color:var(--dimmer);
+    line-height:2;
+  }
+  .hud .ok{color:var(--glow)}
+  .hud #clock{color:var(--dim)}
+
+  /* 内容 */
+  main{
+    position:relative;z-index:3;flex:1;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(28px,6vw,88px) clamp(24px,6.5vw,92px) 0;
+    max-width:1140px;width:100%;
+  }
+
+  .eyebrow{
+    margin:0 0 clamp(18px,3.2vw,32px);
+    font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--dimmer);
+  }
+  .eyebrow b{color:var(--glow);font-weight:400;letter-spacing:0}
+
+  h1{
+    margin:0;font-weight:700;
+    font-size:clamp(48px,11.5vw,132px);
+    line-height:.9;letter-spacing:-.035em;
+    display:inline-block;
+    background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 43%,#a9ffe0 50%,var(--ink) 57%,var(--ink) 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sheen 10s ease-in-out infinite;
+  }
+  @keyframes sheen{
+    0%{background-position:118% 0}
+    20%{background-position:-18% 0}
+    100%{background-position:-18% 0}
+  }
+
+  .tag{
+    margin:clamp(14px,2.4vw,22px) 0 0;
+    font-size:clamp(12.5px,1.5vw,15px);letter-spacing:.04em;color:var(--dim);
+  }
+  .cursor{
+    display:inline-block;width:.56em;height:1.02em;vertical-align:-.15em;
+    background:var(--glow);margin-left:.3em;
+    animation:blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink{0%,58%{opacity:.92}59%,100%{opacity:0}}
+
+  .rule{position:relative;height:1px;background:var(--line);margin:clamp(26px,4.2vw,44px) 0;overflow:hidden}
+  .rule::after{
+    content:"";position:absolute;left:0;top:0;height:1px;width:70px;
+    background:linear-gradient(90deg,transparent,var(--glow),transparent);
+    animation:scan 8s ease-in-out infinite;
+  }
+  @keyframes scan{
+    0%{transform:translateX(-80px);opacity:0}
+    12%{opacity:.85}
+    50%{transform:translateX(46vw);opacity:.85}
+    82%{opacity:0}
+    100%{transform:translateX(min(82vw,940px));opacity:0}
+  }
+
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:clamp(20px,3.8vw,52px)}
+  .cols h2{
+    margin:0 0 9px;font-size:10.5px;font-weight:400;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--dimmer);
+  }
+  .cols p{margin:0;font-size:clamp(12.5px,1.4vw,14.5px);line-height:1.95;color:var(--dim)}
+  .cols p em{font-style:normal;color:#d3dde8}
+
+  .links{margin-top:clamp(28px,4.2vw,48px);display:flex;flex-wrap:wrap;gap:6px 26px}
+  .links a{
+    position:relative;color:var(--dim);text-decoration:none;
+    font-size:13px;letter-spacing:.05em;padding:6px 0;transition:color .22s;
+  }
+  .links a::before{content:"> ";color:var(--dimmer);transition:color .22s}
+  .links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:var(--glow);transition:width .3s ease;
+  }
+  .links a:hover{color:#c7ffee}
+  .links a:hover::before{color:var(--glow)}
+  .links a:hover::after{width:100%}
+
+  footer{
+    position:relative;z-index:3;
+    padding:clamp(20px,3.6vw,36px) clamp(24px,6.5vw,92px) clamp(22px,4vw,40px);
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    font-size:10.5px;letter-spacing:.18em;color:var(--dimmer);
+  }
+  footer .dot{color:var(--glow);animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.18}50%{opacity:1}}
+  footer .mid{letter-spacing:.1em;color:#3b444f}
+
+  @media (max-width:600px){
+    .whale{width:76vw;top:69%}
+    .eyebrow{letter-spacing:.24em}
+    .hud{font-size:9.5px;padding-top:16px}
+    footer{font-size:9.5px;letter-spacing:.1em}
+    footer .mid{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .whale{opacity:.45;transform:translate3d(12vw,0,0)!important}
+  }
+</style>
+</head>
+<body>
+<div class="sea"></div>
+<div class="grid"></div>
+<div class="grain"></div>
+
+<div class="whale-wrap" aria-hidden="true">
+  <div class="whale">
+    <svg viewBox="0 0 300 160" role="img" aria-label="鲸鱼">
+      <path class="skin" d="M268 82 C268 50 238 26 198 24 C156 22 106 34 76 52 C64 60 58 66 58 74 L30 56 C22 52 14 54 12 62 C10 70 16 76 24 78 L34 80 L24 82 C16 84 10 90 12 98 C14 106 22 108 30 104 L58 90 C70 100 92 112 122 118 C162 126 212 124 242 112 C260 105 268 94 268 82 Z"/>
+      <path class="line" d="M268 82 C250 96 220 106 180 110 C150 112 118 110 98 105"/>
+      <circle class="eye" cx="238" cy="62" r="3"/>
+    </svg>
+  </div>
+</div>
+
+<div class="hud">
+  <div><span class="ok">●</span> online</div>
+  <div id="clock">--:--:--</div>
+</div>
+
+<main>
+  <p class="eyebrow"><b>◆</b> zoetic</p>
+  <h1>zoetic</h1>
+  <p class="tag">有生命力。还在长。<span class="cursor"></span></p>
+
+  <div class="rule"></div>
+
+  <div class="cols">
+    <section>
+      <h2>兴趣</h2>
+      <p>单片机里的世界；音乐里那些说不清的东西；以及<em>我自己</em>——记录，然后看回来。</p>
+    </section>
+    <section>
+      <h2>现在</h2>
+      <p>做一些<em>能用的东西</em>，把想法变成手上能摸到的东西。</p>
+    </section>
+  </div>
+
+  <nav class="links">
+    <a href="https://frank173082.github.io/mind-journal/">心情记事</a>
+    <a href="https://frank173082.github.io/mind-journal/emotions.html">情绪地图</a>
+  </nav>
+</main>
+
+<footer>
+  <span>zoetic.top</span>
+  <span class="mid">est. 2026.12</span>
+  <span><span class="dot">●</span> 2026</span>
+</footer>
+
+<script>
+(function(){
+  // 时钟
+  var el = document.getElementById('clock');
+  function tick(){
+    var d = new Date();
+    var p = function(n){ return n<10 ? '0'+n : ''+n; };
+    el.textContent = p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  tick(); setInterval(tick, 1000);
+
+  // 尾迹
+  var wrap = document.querySelector('.whale-wrap');
+  var small = window.innerWidth < 600;
+  function spawn(){
+    for(var i=0;i<4;i++){
+      var t=document.createElement('span');
+      t.className='trail';
+      t.style.left=(small?-4:-10)+'vw';
+      t.style.top=(small?70:67)+'%';
+      t.style.setProperty('--dx',(58+Math.random()*80)+'vw');
+      t.style.setProperty('--dy',((Math.random()*2-1)*9)+'vh');
+      t.style.animationDelay=(i*1.6+Math.random()*1.4)+'s';
+      t.style.animationDuration=(10+Math.random()*5)+'s';
+      wrap.appendChild(t);
+      (function(x){setTimeout(function(){x.remove()},18000)})(t);
+    }
+  }
+  spawn();
+  setInterval(spawn,16000);
+})();
+</script>
+</body>
+</html>

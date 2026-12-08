@@ -124,13 +124,25 @@
     100%{background-position:-18% 0}
   }
 
-  .tag{
-    margin:clamp(14px,2.4vw,22px) 0 0;
-    font-size:clamp(12.5px,1.5vw,15px);letter-spacing:.04em;color:var(--dim);
+  .quote{margin:0;max-width:820px}
+  .quote .qt{
+    display:inline;margin:0;
+    font-family:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+    font-size:clamp(19px,2.8vw,32px);
+    line-height:1.85;letter-spacing:.015em;
+    color:#dbe6f0;font-weight:400;
+  }
+  .quote .qt span{opacity:0;animation:fadein .4s ease forwards}
+  @keyframes fadein{to{opacity:1}}
+  .quote cite{
+    display:block;margin-top:clamp(16px,2.4vw,26px);
+    font-family:inherit;font-style:normal;
+    font-size:10.5px;letter-spacing:.26em;color:var(--dimmer);
   }
   .cursor{
-    display:inline-block;width:.56em;height:1.02em;vertical-align:-.15em;
-    background:var(--glow);margin-left:.3em;
+    display:inline-block;font-size:clamp(19px,2.8vw,32px);
+    width:.17em;height:.86em;vertical-align:-.06em;
+    background:var(--glow);margin-left:.22em;
     animation:blink 1.05s steps(1) infinite;
   }
   @keyframes blink{0%,58%{opacity:.92}59%,100%{opacity:0}}
@@ -217,20 +229,12 @@
 <main>
   <p class="eyebrow"><b>◆</b> zoetic</p>
   <h1>zoetic</h1>
-  <p class="tag">有生命力。还在长。<span class="cursor"></span></p>
-
   <div class="rule"></div>
 
-  <div class="cols">
-    <section>
-      <h2>兴趣</h2>
-      <p>单片机里的世界；音乐里那些说不清的东西；以及<em>我自己</em>——记录，然后看回来。</p>
-    </section>
-    <section>
-      <h2>现在</h2>
-      <p>做一些<em>能用的东西</em>，把想法变成手上能摸到的东西。</p>
-    </section>
-  </div>
+  <blockquote class="quote">
+    <p class="qt" id="q"></p>
+    <cite>尼采 ·《查拉图斯特拉如是说》</cite>
+  </blockquote>
 
   <nav class="links">
     <a href="https://frank173082.github.io/mind-journal/">心情记事</a>
@@ -254,6 +258,18 @@
     el.textContent = p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
   }
   tick(); setInterval(tick, 1000);
+
+  // 名言逐字浮现
+  var Q = "其实人跟树是一样的——越是向往高处的阳光，它的根就越要伸向黑暗的地底。";
+  var q = document.getElementById('q');
+  if(q){
+    var html = '';
+    for(var i=0;i<Q.length;i++){
+      var ch = Q[i] === ' ' ? '&nbsp;' : Q[i];
+      html += '<span style="animation-delay:'+(700+i*42)+'ms">'+ch+'</span>';
+    }
+    q.innerHTML = html;
+  }
 
   // 尾迹
   var wrap = document.querySelector('.whale-wrap');
